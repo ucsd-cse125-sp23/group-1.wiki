@@ -10,6 +10,6 @@ Our network protocol is built on top of Rust's `TCPStream`. It works as follows:
 The server sends each client its ID so the client knows which entity to render from.
 
 Packets are laid out as follows:
-| 4b | message length - 4 b |
+| 0-3 | 4-n|
 --- | --- |
 | message length | JSON payload |

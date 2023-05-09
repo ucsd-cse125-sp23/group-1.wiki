@@ -20,6 +20,17 @@ while game hasn't started:
 <game loop>
 ```
 
+## Server Pseudocode
+```
+create thread: while game hasn't started:
+  poll for connections
+  send lobby state to players on join
+
+while not all players are ready:
+  listen for client ready/unready
+pass message to polling thread
+```
+
 On each connection, the server sends each client its ID as a single byte.
 
 Packets are laid out as follows:
